@@ -1,0 +1,101 @@
+{
+  "name": "좀보이드 의존 모드 버전 검사 · 코드 실습",
+  "nodes": [
+    {
+      "id": "f2e42d60-3db5-4ff7-90d3-721807f37500",
+      "name": "수동 실행",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "f2e42d60-3db5-4ff7-90d3-721807f37501",
+      "name": "가상 입력 10건",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        250,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "return [\n  {\n    \"installedVersion\": \"1.8\",\n    \"versionRange\": \">=1.8.0 <2.0.0\",\n    \"expected\": \"SATISFIED\"\n  },\n  {\n    \"installedVersion\": \"1.10.0\",\n    \"versionRange\": \">=1.8.0 <2.0.0\",\n    \"expected\": \"SATISFIED\"\n  },\n  {\n    \"installedVersion\": \"2.0.0\",\n    \"versionRange\": \">=1.8.0 <2.0.0\",\n    \"expected\": \"UNSATISFIED\"\n  },\n  {\n    \"installedVersion\": \"1.7.9\",\n    \"versionRange\": \">=1.8.0 <2.0.0\",\n    \"expected\": \"UNSATISFIED\"\n  },\n  {\n    \"installedVersion\": \"1.8.0\",\n    \"versionRange\": \"1.8\",\n    \"expected\": \"SATISFIED\"\n  },\n  {\n    \"installedVersion\": \"1.8.0\",\n    \"versionRange\": \"<=1.8 >1.7.9\",\n    \"expected\": \"SATISFIED\"\n  },\n  {\n    \"installedVersion\": \"1.8.0-beta\",\n    \"versionRange\": \">=1.8.0 <2.0.0\",\n    \"expected\": \"UNKNOWN\"\n  },\n  {\n    \"installedVersion\": \"1.6.0\",\n    \"versionRange\": \">=1.8.0 || 2.1.0\",\n    \"expected\": \"UNKNOWN\"\n  },\n  {\n    \"installedVersion\": \"1.8.0\",\n    \"versionRange\": \"\",\n    \"expected\": \"UNKNOWN\"\n  },\n  {\n    \"installedVersion\": \"9007199254740993.0\",\n    \"versionRange\": \">=1.0\",\n    \"expected\": \"UNKNOWN\"\n  }\n].map((row) => ({ json: row }));"
+      }
+    },
+    {
+      "id": "f2e42d60-3db5-4ff7-90d3-721807f37502",
+      "name": "의존 모드 버전 검사",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "language": "javaScript",
+        "jsCode": "function parseVersion(value) {\n  const text = String(value ?? \"\").trim();\n  if (!/^(?:0|[1-9]\\d*)(?:\\.(?:0|[1-9]\\d*)){1,2}$/.test(text)) {\n    return null;\n  }\n\n  const parts = text.split(\".\").map(Number);\n  if (!parts.every(Number.isSafeInteger)) {\n    return null;\n  }\n\n  return [parts[0], parts[1], parts[2] ?? 0];\n}\n\nfunction compareVersions(left, right) {\n  for (let index = 0; index < left.length; index += 1) {\n    if (left[index] !== right[index]) {\n      return left[index] < right[index] ? -1 : 1;\n    }\n  }\n  return 0;\n}\n\nfunction checkRange(installedVersion, versionRange) {\n  const installed = parseVersion(installedVersion);\n  const range = String(versionRange ?? \"\").trim();\n  if (!installed || !range) {\n    return \"UNKNOWN\";\n  }\n\n  const constraints = range.split(/\\s+/).map((token) => {\n    const match = token.match(/^(>=|<=|>|<|=)?(.+)$/);\n    return {\n      operator: match?.[1] ?? \"=\",\n      version: parseVersion(match?.[2]),\n    };\n  });\n  if (constraints.some(({ version }) => version === null)) {\n    return \"UNKNOWN\";\n  }\n\n  const matches = constraints.every(({ operator, version }) => {\n    const order = compareVersions(installed, version);\n    switch (operator) {\n      case \">=\": return order >= 0;\n      case \"<=\": return order <= 0;\n      case \">\": return order > 0;\n      case \"<\": return order < 0;\n      default: return order === 0;\n    }\n  });\n  return matches ? \"SATISFIED\" : \"UNSATISFIED\";\n}\n\nreturn {\n  json: {\n    ...$json,\n    status: checkRange($json.installedVersion, $json.versionRange),\n  },\n};"
+      }
+    },
+    {
+      "id": "f2e42d60-3db5-4ff7-90d3-721807f37503",
+      "name": "기대 결과 확인",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        750,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "for (const { json } of $input.all()) {\n  if (json.status !== json.expected) {\n    throw new Error(`${json.installedVersion} → ${json.status}, expected ${json.expected}`);\n  }\n}\nreturn $input.all();"
+      }
+    }
+  ],
+  "connections": {
+    "수동 실행": {
+      "main": [
+        [
+          {
+            "node": "가상 입력 10건",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "가상 입력 10건": {
+      "main": [
+        [
+          {
+            "node": "의존 모드 버전 검사",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "의존 모드 버전 검사": {
+      "main": [
+        [
+          {
+            "node": "기대 결과 확인",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
