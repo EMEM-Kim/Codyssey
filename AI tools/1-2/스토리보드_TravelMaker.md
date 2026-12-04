@@ -5,6 +5,7 @@
 - **서비스 이름** — Travel Maker
 - **한 줄 소개(초안)** — 출발지와 이동 가능 시간, 여행 취향에 맞는 주말 여행지를 골라 주는 웹 서비스.
 - **톤앤매너(초안)** — 친구가 가까운 여행지를 권하듯 편안하고 담백하게. 저채도 바다색과 모래색, 부드러운 오후 햇빛, 짧은 구어체를 쓴다.
+- **한 줄 소개와 톤 (#15)** — 주말 계획에 시간을 많이 쓰기 어려운 국내 여행자에게 출발지·이동 가능 시간·취향을 바탕으로 가까운 여행지를 고르는 경험을 제안하므로, 친구가 바로 한 곳을 권하듯 짧고 편안한 말투를 택했다.
 
 **제작** — ChatGPT로 기획·문구·이미지를 제작하고 Supertonic 3와 FFmpeg로 음성 합성과 영상 편집을 진행했다.
 
@@ -14,6 +15,8 @@
 - **USP(기획안)** — 좋아하는 여행 분위기와 함께 실제 이동에 쓸 수 있는 시간을 기준으로 후보를 좁힌다. 이동 시간 조건은 이번 광고에서 검토하는 서비스 기획이며 기존 구현을 검증한 결과는 아니다.
 - **캠페인 목표** — 인지. 짧은 영상 한 편으로 Travel Maker가 내 조건에 맞는 여행지를 추천하는 서비스임을 알린다.
 - **핵심 메시지** — 내 시간과 취향에 맞는 주말 여행지를 쉽게 찾을 수 있다.
+- **USP·톤·메시지 연결 (#1)** — 이동 가능 시간과 취향으로 추천 후보를 좁히는 USP를 따뜻한 자연광과 짧은 구어체로 보여 주어, ‘내 시간과 취향에 맞는 주말 여행지를 쉽게 찾는다’는 메시지를 부담 없이 전달한다.
+- **인지 KPI (#16)** — 노출 수와 비보조 브랜드 회상률(시청 직후 서비스명을 정확히 적은 인원 ÷ 응답 인원)을 측정할 계획이다. 캠페인 집행·실측 전이다.
 - **스토리라인** — 가치 전달 구조. 어디 갈지 고민하는 사람 → 시간과 취향에 맞는 추천 → 여행지의 분위기와 브랜드명.
 - **생략한 장면** — 회원가입, 지도·동선 상세, 추천 결과 여러 장. 첫 시청에 서비스의 가치와 이름을 기억시키기 위해 조건 두 가지와 추천 한 건에 집중했다.
 
@@ -32,7 +35,7 @@
 | 출력 결과 요약 | 왼쪽에 인물과 노트북을 배치하고, 오른쪽에 자막 공간을 남겼다. |
 | 생성 결과 파일명 또는 링크 | `exec-2558ffe0-0b99-447d-a2dd-611944dfd048.png` · 편집본 0–2초 |
 
-**[이미지 생성]**
+**[이미지 생성] [탐색 → 최종]**
 
 > Create one single widescreen 16:9 photoreal advertising still. A Korean apartment living room, a person only partially visible from behind on the left, looking at a laptop on a beige table, opened with a generic travel image grid, several small real-looking landscape thumbnails, inaccessible unreadable interface with no words. Keep the right upper third clean as negative space for caption, out of focus background. Muted blue-gray and sand tones, warm late afternoon sun, polished calm travel editorial photograph. No text, no logo.
 
@@ -51,11 +54,11 @@
 | 출력 결과 요약 | 모래색 배경의 추천 카드와 약 2.67초 분량의 한국어 음성을 확보했다. |
 | 생성 결과 파일명 또는 링크 | `exec-ebe87da0-49ea-4e24-9b4c-d2a0ad2bb55f.png`, `scene02_narration.wav` · 편집본 2–5초 |
 
-**[이미지 생성]**
+**[이미지 생성] [최종]**
 
 > Create a single widescreen 16:9 high-end travel website advertising composition. Full-bleed warm off-white sand matte background. On the right 55 percent of the frame float a single large minimal rectangular recommendation card, showing ONLY a realistic scenic photograph of a fictional modest Korean east coast village: curving coastal pavement, calm sea, pale blue sky, a little white house, coastal grasses, warm afternoon light. The card has rounded corners and simple subtle shadow, no UI controls or letters. Keep left 43 percent of the overall frame entirely clear and uniformly warm ivory for later copy overlay. Soft desaturated blue, dark marine green and sand palette. No text, no letters, no brands.
 
-**[오디오 생성]** Supertonic 3 입력 문장
+**[오디오 생성] [최종]** Supertonic 3 입력 문장
 
 > 내 시간과 취향에 맞는 여행지.
 
@@ -74,11 +77,11 @@
 | 출력 결과 요약 | 왼쪽 하늘의 여백을 유지하면서 약한 확대를 적용했다. 한국어 음성은 약 3.02초다. |
 | 생성 결과 파일명 또는 링크 | [해안 이미지 A](assets/scene03_coast_img_v01.jpg), `scene03_narration.wav` · [광고 영상](광고_TravelMaker.mp4) 5–9초 |
 
-**[이미지 생성]**
+**[이미지 생성] [탐색 A → 최종]**
 
 > Generate a single 16:9 cinematic photorealistic still frame for a Korean domestic weekend travel-destination recommendation web service ad concept. Fictional South Korean east coast seaside village, viewed from pedestrian level from a gently curving coastal path toward a calm blue sea, a few modest white houses at the side and dune grass in the foreground, pale warm late afternoon sun, gentle desaturated blue and sand palette, inviting, quiet, attainable day trip feeling, realistic travel editorial photography. No people, no readable text, logos, signs or advertising. Place visual interest center and right, leave upper left simple sky and water with negative space for later title overlay. Suitable as an image-to-video input for gentle forward camera movement.
 
-**[오디오 생성]** Supertonic 3 입력 문장
+**[오디오 생성] [최종]** Supertonic 3 입력 문장
 
 > 이번 주말, 트래블메이커와 함께.
 
@@ -94,9 +97,11 @@
 | B · 수정 후 생성 | 건물·나무·길을 오른쪽에 모으고 왼쪽 상단 여백의 범위를 명시했다. 왼쪽의 파란 하늘 면적이 커졌고 수평선이 더 아래로 내려갔다. |
 | 최종 채택 | A의 따뜻한 색감과 구도가 기존 내레이션·파도 소리와 더 잘 맞아 A를 사용했다. B는 자막 여백 비교 자료로 보관한다. |
 
+**A/B 정량 비교 (#19)** — 각 생성 이미지를 1600×900으로 맞추고 왼쪽 x=70–159px 띠의 가로줄 평균 RGB 변화를 본 결과, 하늘과 바다 경계가 A의 y≈416px에서 B의 y≈509px로 내려갔다. 이 띠에서 하늘 높이 기준 자막 여백이 약 93px 늘었다. 전체 여백 면적의 실측치는 아니다.
+
 A 원문은 씬 3의 이미지 생성 항목에 기록했다. 결과물은 [이미지 A](assets/scene03_coast_img_v01.jpg)와 [이미지 B](assets/scene03_coast_img_v02.jpg)다.
 
-**[이미지 생성] 수정 프롬프트 B**
+**[이미지 생성] [비교 B] 수정 프롬프트**
 
 > Generate a single 16:9 cinematic photorealistic still frame for a Korean domestic weekend travel-destination recommendation web service ad concept. Fictional South Korean east coast seaside village, viewed from pedestrian level from a gently curving coastal path toward a calm blue sea, a few modest white houses at the side and dune grass in the foreground, pale warm late afternoon sun, gentle desaturated blue and sand palette, inviting, quiet, attainable day trip feeling, realistic travel editorial photography. No people, no readable text, logos, signs or advertising. Place all houses, trees and the path to the right of center. Leave the upper-left 50 percent width and top 38 percent height as an uninterrupted light blue sky with no branches or buildings, enough space for a large brand name and one subtitle. Keep the horizon level. A still eye-level composition with no implied camera movement.
 
@@ -110,12 +115,37 @@ A 원문은 씬 3의 이미지 생성 항목에 기록했다. 결과물은 [이�
 | 영상 생성 (비교 제작) | Adobe Firefly, DeeVid | 씬 3 해안 이미지에서 각각 움직이는 컷 생성 |
 | 편집 | FFmpeg | 컷 연결, 해안 이미지 확대, 자막·오디오 배치, 출력 및 검증 |
 
-- **파일명** — 작업용 이미지 `scene03_coast_img_v01.jpg`는 씬 번호·내용·유형·버전을 표기했다. 음성은 씬 번호와 역할을 표시했다. 생성 도구가 붙인 원본 파일명은 위 씬 기록에 남겼다.
+- **파일명 규칙 (#14)** — 최종 영상 `광고_<서비스명>.mp4`, 스토리보드 `스토리보드_<서비스명>.pdf`, 미리보기 `광고_<서비스명>_시안[_v번호].mp4`, 비교본 `광고_<서비스명>_<도구>비교본.mp4`를 사용했다. 생성 자산은 `assets/sceneNN_<내용>_<유형>_vNN.ext`를 기준으로 하고, 도구가 자동 부여한 원본명과 실제 구 파일명은 산출물 표에 그대로 적었다.
+- **색 보정 기준 (#13·#22)** — 실제 편집은 원본의 따뜻한 하이라이트·저채도 바다색을 유지하고 자막만 지정 HEX로 적용했다. 별도 LUT, 색보정 필터, 디노이즈는 적용하지 않았다. 최종 H.264는 `yuv420p`이고 색공간·전달 특성·색원색 태그는 미지정이다. 색 보정이 필요한 재편집에서는 원본 태그 확인 → 동일 SDR 작업 기준(BT.709) → 화이트밸런스·밝기·채도 순서로 레퍼런스에 맞춘 뒤 다시 출력한다.
 - **최종 영상** — [광고_TravelMaker.mp4](광고_TravelMaker.mp4), **9.00초, 1600×900, 16:9, 30fps**, H.264 영상과 AAC 오디오. 5–9초에 브랜드명과 엔딩 문구가 보인다.
 - **소재 출처** — 시각 요소는 ChatGPT 생성 이미지다. 음성은 Supertonic 3로 합성했고, 파도 소리는 신호 합성 효과음이다. 직접 촬영이나 유료 스톡을 사용하지 않았다.
 - **영상 생성 도구 사용 증빙** — Adobe Firefly에서 씬 3 해안 이미지로 6.00초·1280×720·24fps 영상을 실제 생성했다. 생성본을 9초 광고에 넣은 [Firefly 편집 비교본](광고_TravelMaker_Firefly비교본.mp4)에서도 확인할 수 있다. 도구 사용은 이 결과물로 증빙한다.
 - **추가 영상 생성 증빙** — DeeVid에서 만든 5.056초·864×496·24fps 해안 컷 중 0.20–4.20초를 사용해 [DeeVid 편집 비교본](광고_TravelMaker_Deevid비교본.mp4)을 만들었다. 최종 비교 출력은 9초·1600×900·30fps다. DeeVid 워터마크와 원본 해상도에 따른 선명도 한계가 있다.
 - **최종본의 영상 출처** — 최종 파일의 해안 컷은 차분한 구도를 위해 ChatGPT 생성 이미지와 FFmpeg 확대 효과를 채택했다. Firefly 생성 영상의 포함 여부를 평가하는 경우에는 Firefly 편집 비교본을 증빙으로 제시한다. Runway는 업그레이드 안내로 생성에 이르지 못했다.
+
+## 산출물과 제작 흐름 (#4·#10·#11)
+
+| 단계 | 실제 파일명 또는 결과 |
+| --- | --- |
+| 기획·텍스트 (ChatGPT) | 이 스토리보드 내 씬별 자막·내레이션 문구 및 [제출 PDF](스토리보드_TravelMaker.pdf) |
+| 생성 이미지 (ChatGPT) | 씬 1 `exec-2558ffe0-0b99-447d-a2dd-611944dfd048.png`, 씬 2 `exec-ebe87da0-49ea-4e24-9b4c-d2a0ad2bb55f.png`, 씬 3 [`scene03_coast_img_v01.jpg`](assets/scene03_coast_img_v01.jpg)와 [`scene03_coast_img_v02.jpg`](assets/scene03_coast_img_v02.jpg) |
+| 영상 생성 원본 (비교) | Firefly `The camera moves very slowly for 718006 ujV.mp4`, DeeVid `Coastal path slow forward tracking.mp4` |
+| 오디오 | Supertonic 3 `scene02_narration.wav`, `scene03_narration.wav`, 별도 신호 합성 `preview_shore.wav` |
+| 중간 편집 | `cut1.mp4`, `cut2.mp4`, `cut3.mp4`, `firefly_cut.mp4`, `deevid_cut.mp4` |
+| 시안·최종·비교 출력 | [`광고_TravelMaker_시안_v2.mp4`](광고_TravelMaker_시안_v2.mp4), [`광고_TravelMaker.mp4`](광고_TravelMaker.mp4), [`광고_TravelMaker_Firefly비교본.mp4`](광고_TravelMaker_Firefly비교본.mp4), [`광고_TravelMaker_Deevid비교본.mp4`](광고_TravelMaker_Deevid비교본.mp4) |
+
+**파일 흐름** — 생성 원본·음성 → FFmpeg 컷·자막·오디오 편집(`cut1.mp4`–`cut3.mp4`, 도구별 해안 컷) → 9초 영상과 비교본.
+
+**브랜드 표기** — 로고 이미지 대신 FFmpeg 텍스트 레이어로 직접 렌더링했다. 브랜드명은 **Noto Sans CJK Bold 88px**, 엔딩 문구는 **Noto Sans CJK Regular 34px**, 두 색 모두 `#133941`이다. 별도 레이어를 내보낼 때의 규칙은 `scene03_brand_wordmark_vNN.png`, `scene03_brand_tagline_vNN.png`로 정한다.
+
+**프롬프트 태그 (#9)** — [탐색]은 구도 확인, [최종]은 채택된 결과, [비교]는 대안 검토에 사용한 입력을 뜻한다. 영상 생성 입력 후보는 [해안 컷 생성 가이드](해안컷_생성가이드.md)에 기록했다.
+
+## 스타일 레퍼런스와 후처리 (#20)
+
+- **레퍼런스 집합** — 씬 1의 따뜻한 실내와 뒷모습, 씬 2의 모래색 카드와 푸른 바다, 씬 3의 [해안 이미지 A](assets/scene03_coast_img_v01.jpg)를 [무드보드](assets/travelmaker_moodboard.jpg)에 모았다. 씬 1만 인물이 등장하며, 여러 씬에서 같은 얼굴을 재현하는 설정은 없다.
+- **일관성 제어** — 입력에 16:9·오후 자연광·저채도 청록/모래색을 공통으로 사용한다. 이미지→영상 비교에서는 해안 이미지 A의 수평선과 좌상단 하늘 여백을 기준으로 삼았다.
+- **실제 후처리** — 구간 선택 → 16:9 크롭·스케일 → 30fps → Noto Sans 자막 → 믹싱 → 출력 프레임 확인. DeeVid 원본에는 `crop=864:486:0:0`, `scale=1600:900:flags=lanczos`를 적용했고, 최종 이미지 기반 엔딩은 약 1.016→1.052배로 줌을 적용했다.
+- **재편집 절차** — 인물 윤곽, 바다 수평선, 자막 안전 영역을 먼저 비교한다. 노이즈가 보이는 컷에만 약한 시간축 디노이즈를 시험하고, 잔물결·풀 질감의 손실이 보이면 해제한다. 이후 화이트밸런스·밝기·채도를 기준 컷에 맞춘다. 이 절차는 후속 작업 계획이다.
 
 ## 작업 기록
 
@@ -143,6 +173,20 @@ A 원문은 씬 3의 이미지 생성 항목에 기록했다. 결과물은 [이�
 
 크레딧은 서비스별 단위다. 요금·기능 기준은 [Adobe 크레딧 안내](https://helpx.adobe.com/creative-cloud/apps/generative-ai/generative-credits-faq.html), [Runway Gen-4 Video 안내](https://help.runwayml.com/hc/en-us/articles/37327109429011-Creating-with-Gen-4-Video), [Runway Free 안내](https://help.runwayml.com/hc/en-us/articles/50404627334547-Free-plan-details)를 확인했다.
 
+**도구 선택 순서 (#17)** — 품질(구도 안정성·브랜드 가독성) → 비용(추가 영상 크레딧과 재시도 횟수) → 속도(대기·검수·편집 시간). T2V는 원본 이미지를 고정하기 어려워 이 작업에서는 I2V와 이미지 확대를 비교했다.
+
+| 우선순위 (#12·#18) | 도구 | 예상 비용 | 예상 작업 시간과 이유 |
+| --- | --- | --- | --- |
+| 1 · 기존 소재 활용 | ChatGPT 이미지 + FFmpeg | 추가 영상 생성 0크레딧 | 1–3분 배정. 클립 대기 없이 구도를 고정한 채 출력한다. 영상 생성 컷이 필요한 제출물에는 아래 대안을 쓴다. |
+| 2 · 영상 생성 컷 확보 | Adobe Firefly 자체 모델 | 6초·720p·24fps 300크레딧 (공식 단가로 계산) | 5–15분 배정. 생성 1회, 구도 확인, 4초 트리밍과 출력 포함. |
+| 3 · 재생성 대안 | Runway Gen-4 Turbo | 5초 25크레딧 (공식 단가로 계산) | 5–15분 배정. 사용 가능 모델 확인과 생성·검수 포함. 이 계정의 실제 생성은 업그레이드 안내에서 멈췄다. |
+
+시간은 생성 완료를 보장하는 수치가 아니라 작업 계획용 예산이다. DeeVid는 움직임이 완만한 보유 컷이 있을 때 후보로 쓸 수 있으나, 이번 계정의 실제 차감량은 확인하지 못했다.
+
+![동일한 7초 시점의 ChatGPT·Firefly·DeeVid 엔딩 캡처](assets/scene03_tool_comparison.jpg)
+
+**스냅샷 비교 (#23)** — 최종·비교 영상의 같은 7.0초 시점, 512×288 축소 프레임을 나란히 놓았다. ChatGPT 시안은 자막 여백이 고정된다. Firefly는 같은 출력에서 원본 픽셀이 더 많고 워터마크가 보이지 않는다. DeeVid는 전진이 완만하지만 낮은 원본 해상도와 우측 워터마크가 눈에 띈다.
+
 ## 생성 크레딧이 부족할 때의 계획 (#24)
 
 | 잔여 조건 | 씬 축소 및 배치 | 대체 도구·소재 |
@@ -150,6 +194,8 @@ A 원문은 씬 3의 이미지 생성 항목에 기록했다. 결과물은 [이�
 | 영상 생성 1회 가능 | 9초·3씬 유지. 0–2초 탐색, 2–5초 추천, 5–9초 브랜드. 씬 1·2는 기존 이미지로 유지하고 씬 3 한 컷만 생성한다. | 1순위는 확보한 Firefly 원본을 다듬어 재사용. 새 영상이 필요한 경우 Firefly 또는 생성 버튼이 활성화된 Runway 모델. |
 | 영상 생성 0회, 기존 컷 사용 가능 | 씬 1의 고민과 씬 2의 추천을 한 장의 추천 카드로 합쳐 7초·2씬(0–3초 탐색·추천, 3–7초 브랜드)으로 줄인다. | 씬 1·2는 ChatGPT 추천 이미지, 씬 3은 Firefly 초반 편집 컷과 기존 음성을 재사용한다. 추가 생성 0회. |
 | 영상 생성 0회, 생성 컷 사용 불가 | 기존 이미지를 이용해 같은 7초·2씬 구성으로 출력한다. 마무리 4초는 브랜드명을 고정한다. | ChatGPT 이미지 + FFmpeg 확대 효과. 영상 생성 클립이 최종 파일에 필수라면 기존 Firefly 편집 비교본을 사용한다. |
+
+**품질·핵심 메시지 영향** — 9초·3씬이면 고민→추천→브랜드 구조를 모두 보여 준다. 7초·2씬은 별도 고민 컷 2초가 빠져 공감 도입이 짧아지지만 ‘이동 시간·취향’ 두 조건과 브랜드 노출 4초는 유지한다. 해안 생성 컷을 이미지로 대체하면 파도·풀 움직임은 줄고 추천 조건·브랜드 자막은 그대로 읽힌다.
 
 공통 검수는 5–10초, 16:9·720p 이상, 마지막 브랜드 문구 4초 노출과 한국어 음성 포함 여부를 확인한다.
 
@@ -160,6 +206,8 @@ A 원문은 씬 3의 이미지 생성 항목에 기록했다. 결과물은 [이�
 | 1 | 지도·이동 동선 상세 | 이동 가능 시간의 근거를 읽기 어려워진다. 씬 2의 ‘이동 2시간 · 바다 산책’ 태그로 핵심만 남긴다. |
 | 2 | 추천 결과 여러 장 | 선택 폭과 목록 규모를 알기 어렵다. 결과 카드 한 장에 여행 성격과 이동 시간만 표시한다. |
 | 3 | 회원가입 절차 | 첫 이용 방법 설명이 줄어든다. 인지 목적의 9초 영상에서는 브랜드명과 엔딩 문구로 마무리하고, 가입 안내는 서비스 화면에서 제공한다. |
+
+**핵심정보 손상 검토** — 제외 3종으로 경로 상세, 후보 폭, 가입 절차 정보가 줄었다. 핵심 3개 요소(이동 시간·여행 취향·브랜드명)는 모두 화면에 남겨 인지 목적의 메시지를 유지했다.
 
 ## 실제 영상에 적용한 색과 음량 (#26)
 
@@ -173,6 +221,8 @@ A 원문은 씬 3의 이미지 생성 항목에 기록했다. 결과물은 [이�
 
 배경음악 대신 파도 효과음과 한국어 내레이션을 사용했다. HEX는 편집 필터에 입력한 값이며 dBFS는 FFmpeg `volumedetect` 결과다. 파도 단독 값은 믹싱 전 소스 구간, 최종 값은 인코딩된 광고의 전체 오디오 트랙을 측정했다.
 
+![색상·타이포·생성 이미지 레퍼런스 무드보드](assets/travelmaker_moodboard.jpg)
+
 ## 광고 약속별 구현 난이도 (#27)
 
 | 광고 약속 | 구현 난이도 | 대표 위험요인 | 초기 구현 범위 |
@@ -180,3 +230,5 @@ A 원문은 씬 3의 이미지 생성 항목에 기록했다. 결과물은 [이�
 | 이동 가능한 시간 안에서 갈 장소를 추천한다 | **높음 · 가장 어려움** | 출발지·이동수단·출발 시각·교통 상황에 따라 실제 소요 시간이 달라 예산 시간을 넘길 수 있다. | 지원 지역·교통수단을 좁혀 구간별 예상 시간을 계산하고 실시간 보장 대신 ‘예상 이동 시간’으로 표시한다. |
 | 바다 산책 등 여행 취향에 맞는 곳을 찾는다 | 중간 | 장소 태그 누락이나 부정확한 분류로 취향과 다른 후보가 상위에 노출될 수 있다. | 바다 산책·카페·전시 등 소수의 취향 태그로 시작하고 추천 이유를 보여준다. |
 | 주말에 쉽게 선택할 수 있도록 후보를 줄인다 | 낮음 | 조건이 엄격하면 추천 결과가 없어 선택이 더 어려워질 수 있다. | 상위 1–3개를 표시하고 결과가 없으면 이동 시간 또는 취향 중 하나를 완화할 수 있게 안내한다. |
+
+**초기 위험 완화** — MVP는 한 출발 권역·자동차 이동·고정 출발 시간대부터 운영한다. 경로 데이터와 예상 이동 시간을 저장할 때 산출 시각을 같이 기록하고, 데이터가 없으면 시간 조건을 충족한다고 표시하지 않는다. 대표 출발지·목적지 조합에서 예상치와 실제 소요 시간의 오차를 검증한 뒤 권역과 교통수단을 확대한다.
