@@ -1,0 +1,312 @@
+{
+  "name": "좀보이드 모드 업데이트 · 도구 비교",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_SPREADSHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "입력",
+          "mode": "name"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "id": "7328f4c1-1182-4e26-a355-000000000001",
+      "name": "업데이트 행 감지",
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        100,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "94fdd34a-53f6-4ca9-bd47-876ffae7fe6f",
+              "name": "처리키",
+              "value": "={{ $json.update_id }}",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "7328f4c1-1182-4e26-a355-000000000002",
+      "name": "처리키 추가",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        330,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "34649251-3854-4523-a208-5bd24920556b",
+              "leftValue": "={{ $json.서버빌드 }}",
+              "rightValue": "={{ $json.대상빌드 }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "7328f4c1-1182-4e26-a355-000000000003",
+      "name": "서버 대상 빌드 일치",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        560,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_SPREADSHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "일반 업데이트",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "처리키": "={{ $json.처리키 }}",
+            "모드명": "={{ $json.모드명 }}",
+            "서버빌드": "={{ $json.서버빌드 }}",
+            "대상빌드": "={{ $json.대상빌드 }}",
+            "판정": "일반 업데이트"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "처리키",
+              "displayName": "처리키",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "모드명",
+              "displayName": "모드명",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "서버빌드",
+              "displayName": "서버빌드",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "대상빌드",
+              "displayName": "대상빌드",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "판정",
+              "displayName": "판정",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "id": "7328f4c1-1182-4e26-a355-000000000004",
+      "name": "일반 업데이트 기록",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        790,
+        130
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "REPLACE_WITH_SPREADSHEET_ID",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "검토 필요",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "처리키": "={{ $json.처리키 }}",
+            "모드명": "={{ $json.모드명 }}",
+            "서버빌드": "={{ $json.서버빌드 }}",
+            "대상빌드": "={{ $json.대상빌드 }}",
+            "판정": "검토 필요"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "처리키",
+              "displayName": "처리키",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "모드명",
+              "displayName": "모드명",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "서버빌드",
+              "displayName": "서버빌드",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "대상빌드",
+              "displayName": "대상빌드",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "판정",
+              "displayName": "판정",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "cellFormat": "RAW"
+        }
+      },
+      "id": "7328f4c1-1182-4e26-a355-000000000005",
+      "name": "검토 필요 기록",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        790,
+        350
+      ]
+    }
+  ],
+  "connections": {
+    "업데이트 행 감지": {
+      "main": [
+        [
+          {
+            "node": "처리키 추가",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "처리키 추가": {
+      "main": [
+        [
+          {
+            "node": "서버 대상 빌드 일치",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "서버 대상 빌드 일치": {
+      "main": [
+        [
+          {
+            "node": "일반 업데이트 기록",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "검토 필요 기록",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "pinData": {},
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
