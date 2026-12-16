@@ -439,6 +439,27 @@
         1060,
         325
       ]
+    },
+    {
+      "id": "eda1595c-94ff-482e-ae8f-1c3f49e7e236",
+      "name": "검토 필요 메일 발송",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1300,
+        325
+      ],
+      "parameters": {
+        "fromEmail": "workflow-sender@example.invalid",
+        "toEmail": "operator@example.invalid",
+        "subject": "={{ '[좀보이드] 검토가 필요한 모드 업데이트' }}",
+        "emailFormat": "text",
+        "text": "={{ (() => {\n  const row = $('판정 필드 정리').item.json;\n  const serverBuild = String(row['서버빌드'] ?? '').trim();\n  const targetBuild = String(row['대상빌드'] ?? '').trim();\n  const summary = String(row['AI요약'] ?? '').trim();\n  const reason = String(row['AI근거'] ?? '').trim();\n  let reviewReason = 'AI가 추가 확인을 권고했습니다.';\n  if (!serverBuild || !targetBuild) {\n    reviewReason = '서버 또는 대상 게임 빌드 정보가 비어 있습니다.';\n  } else if (serverBuild !== targetBuild) {\n    reviewReason = '서버와 대상 게임 빌드가 일치하지 않습니다.';\n  } else if (!summary || !reason || row['AI판정코드'] !== 'REVIEW') {\n    reviewReason = '일반 업데이트 조건을 충족하지 않아 운영자 확인이 필요합니다.';\n  }\n  return [\n    '좀보이드 모드 업데이트가 검토 필요 탭에 저장되었습니다.',\n    '',\n    '업데이트 ID · ' + (row.update_id || '미제공'),\n    '모드 · ' + (row['모드명'] || '미제공'),\n    '서버 빌드 → 대상 빌드 · ' + (serverBuild || '미제공') + ' → ' + (targetBuild || '미제공'),\n    '검토 사유 · ' + reviewReason,\n    'AI 요약 · ' + (summary.slice(0, 500) || '미제공'),\n    'AI 근거 · ' + (reason.slice(0, 500) || '미제공'),\n    '',\n    'Google Sheets의 검토 필요 탭에서 해당 ID를 확인하고 적용 여부를 결정해 주세요.',\n  ].join('\\n');\n})() }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "notes": "SMTP 자격 증명과 발신·수신 주소를 설정합니다. 검토 행 저장이 성공한 뒤에만 발송합니다."
     }
   ],
   "connections": {
@@ -509,6 +530,17 @@
         [
           {
             "node": "검토 필요 기록",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "검토 필요 기록": {
+      "main": [
+        [
+          {
+            "node": "검토 필요 메일 발송",
             "type": "main",
             "index": 0
           }
