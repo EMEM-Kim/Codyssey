@@ -1,0 +1,358 @@
+{
+  "name": "좀보이드 · 노코드 한계 비교 실험",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "bf39490b-eb20-4e40-97b0-409ef2dbf1ce",
+      "name": "Run Test",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -352,
+        -64
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\"version\":\"1.10.0\",\"minimum\":\"1.8.0\",\"maximum\":\"2.0.0\",\"constraint\":\">=1.8.0 <2.0.0\",\"world\":\"UloBAQA=\",\"root\":\"A\",\"edges\":{\"A\":[\"B\"],\"B\":[\"C\"],\"C\":[\"A\"]}}",
+        "options": {}
+      },
+      "id": "f98095a4-9686-4edb-8c7e-ce6577256617",
+      "name": "Same Input",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -128,
+        -64
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "6e6e134c-ccaf-41a6-ad4e-713af7aa155d",
+              "leftValue": "={{ $json.version }}",
+              "rightValue": "={{ $json.minimum }}",
+              "operator": {
+                "type": "number",
+                "operation": "gte"
+              }
+            },
+            {
+              "id": "d7fe58f4-9c2d-44b8-8f03-14aa99bbb848",
+              "leftValue": "={{ $json.version }}",
+              "rightValue": "={{ $json.maximum }}",
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "2b1c6c62-598d-4c37-afe9-0b793b976099",
+      "name": "Version - No Code If",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        112,
+        -368
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const parse = (v) => v.split('.').map(Number);\nfunction compare(a, b) {\n  const left = parse(a);\n  const right = parse(b);\n  for (let i = 0; i < 3; i++) {\n    if (left[i] !== right[i]) return left[i] - right[i];\n  }\n  return 0;\n}\nconst { version, minimum, maximum } = $json;\nconst accepted = compare(version, minimum) >= 0 && compare(version, maximum) < 0;\nreturn { json: { version, minimum, maximum, result: accepted ? 'SATISFIED' : 'UNSATISFIED' } };"
+      },
+      "id": "ecf2eab4-edfb-4d6c-867f-a3717599a88f",
+      "name": "Version - Code",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        112,
+        -192
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "toBinary",
+        "sourceProperty": "world",
+        "options": {
+          "fileName": "sample-world.bin",
+          "mimeType": "application/octet-stream"
+        }
+      },
+      "id": "f1c02944-c7b7-48e2-915c-6d47efc2054a",
+      "name": "World - To Binary",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        112,
+        -32
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "fromJson",
+        "options": {}
+      },
+      "id": "c62e1236-d67d-4644-883f-d41bf58a439c",
+      "name": "World - No Code JSON Extract",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        336,
+        -80
+      ],
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const raw = await this.helpers.getBinaryDataBuffer(0, 'data');\nif (raw.length !== 5 || raw.subarray(0, 2).toString('ascii') !== 'RZ' || raw[2] !== 1) {\n  throw new Error('Unexpected test fixture header');\n}\nconst recipeId = raw.readUInt16LE(3);\nreturn { json: { recipeId, reference: recipeId === 1 ? 'recipe.old' : 'unknown' } };"
+      },
+      "id": "578170f7-1a1c-425b-894b-ee1d8fd511b3",
+      "name": "World - Code Decode",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        336,
+        80
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "7695053f-fb2e-4b2a-9163-c6ebbcc56d23",
+              "leftValue": "=  {{ $json.edges.A[0] }}",
+              "rightValue": "=  {{ [$json.root] }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a00981fd-cdea-4252-b55d-f0860a1643f0",
+      "name": "Cycle - No Code Direct If",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        112,
+        208
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const {edges, root} = $json;\nfunction visit(id, path) {\n  if (path.includes(id)) return [...path, id];\n  for (const next of edges[id] ?? []) {\n    const result = visit(next, [...path, id]);\n    if (result) return result;\n  }\n  return null;\n}\nreturn { json: { root, cycle: visit(root, []) } };"
+      },
+      "id": "4324afed-b094-4403-bd28-1a18dd640caf",
+      "name": "Cycle - Code Walk",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        112,
+        400
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\"observed\":\"Direct dependency includes the root\"}",
+        "options": {}
+      },
+      "id": "09bb19d9-9904-4710-8245-f2d5af677d5a",
+      "name": "Direct Cycle Found",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        528,
+        208
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\"observed\":\"Direct dependency does not include the root\"}",
+        "options": {}
+      },
+      "id": "658343ea-1eb3-4bc6-88af-21f30a812905",
+      "name": "Direct Check False",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        528,
+        320
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\"observed\":\"Inspect Version If error output\"}",
+        "options": {}
+      },
+      "id": "c199d389-089e-4788-a732-03f57c8c89a5",
+      "name": "Version Error Captured",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        528,
+        -304
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\"observed\":\"Inspect World Extract error output\"}",
+        "options": {}
+      },
+      "id": "7a6d428b-0b39-495a-b172-7ba4134b4c91",
+      "name": "World Error Captured",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        528,
+        -64
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Run Test": {
+      "main": [
+        [
+          {
+            "node": "Same Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Same Input": {
+      "main": [
+        [
+          {
+            "node": "Version - No Code If",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Version - Code",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "World - To Binary",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Cycle - No Code Direct If",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Cycle - Code Walk",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Version - No Code If": {
+      "main": [
+        [],
+        [],
+        [
+          {
+            "node": "Version Error Captured",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "World - To Binary": {
+      "main": [
+        [
+          {
+            "node": "World - No Code JSON Extract",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "World - Code Decode",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "World - No Code JSON Extract": {
+      "main": [
+        [],
+        [
+          {
+            "node": "World Error Captured",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cycle - No Code Direct If": {
+      "main": [
+        [
+          {
+            "node": "Direct Cycle Found",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Direct Check False",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "135f334e-662b-4dd6-90be-29ccdfe904f3",
+  "meta": {
+    "instanceId": "4b6a6464c35dd122e3f4f8e1dc661fd380db9a141f30157b2bc5945ab3d0796d"
+  },
+  "nodeGroups": [],
+  "id": "ZusbzPXTR65ffwJ6",
+  "tags": []
+}
